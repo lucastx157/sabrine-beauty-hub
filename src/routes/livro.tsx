@@ -11,11 +11,11 @@ const WHATSAPP_NUMBER = "5537998598753";
 export const Route = createFileRoute("/livro")({
   head: () => ({
     meta: [
-      { title: "A mulher que se reconstrói | Livro de Sabrine Rodrigues" },
+      { title: "A mulher que se reconstrói | Livro de Sabrine Silveira" },
       {
         name: "description",
         content:
-          "O livro de Sabrine Rodrigues: dez anos de beleza, o silêncio, a fé e a reconstrução. Edição digital com fotografias da autora.",
+          "O livro de Sabrine Silveira: dez anos de beleza, o silêncio, a fé e a reconstrução. Edição digital com fotografias da autora.",
       },
       { property: "og:title", content: "A mulher que se reconstrói" },
       { property: "og:description", content: "Uma história real sobre recomeçar sem apagar a própria história." },
@@ -97,7 +97,7 @@ function LivroPage() {
           </Link>
           <div className="mt-12 grid items-center gap-12 md:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-gold">O livro de Sabrine Rodrigues</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-gold">O livro de Sabrine Silveira</p>
               <h1 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">A mulher que se reconstrói</h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
                 Dez anos de beleza, mais de seis mil atendimentos e uma pausa que mudou tudo. Uma história real sobre
@@ -166,13 +166,13 @@ function LivroPage() {
       <section className="mx-auto grid max-w-5xl items-center gap-10 px-6 py-20 md:grid-cols-2">
         <img
           src="/images/livro/autora.jpg"
-          alt="Sabrine Rodrigues"
+          alt="Sabrine Silveira"
           className="w-full rounded-2xl object-cover"
           loading="lazy"
         />
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-gold-dark">A autora</p>
-          <h2 className="mt-3 font-serif text-3xl text-foreground">Sabrine Rodrigues</h2>
+          <h2 className="mt-3 font-serif text-3xl text-foreground">Sabrine Silveira</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             Especialista em sobrancelhas e micropigmentação, fundadora da Sabrine Beauty. Dez anos de profissão, nove de
             empresa e mais de seis mil atendimentos. Escreveu este livro para a mulher que está pensando em desistir e
