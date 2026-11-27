@@ -34,7 +34,7 @@ const OFERTAS: Record<OfertaId, { nome: string; preco: number; txid: string; ite
     nome: "Livro digital",
     preco: 4700,
     txid: "LIVRO",
-    itens: ["Livro completo em PDF, 53 páginas", "Fotografias da autora", "Roteiros de reflexão em cada capítulo"],
+    itens: ["Livro completo em PDF, 61 páginas", "Fotografias da autora", "Roteiros de reflexão em cada capítulo"],
   },
   kit: {
     nome: "Kit Reconstrução",
@@ -157,7 +157,7 @@ function LivroPage() {
             ))}
           </div>
           <p className="mt-8 text-center text-sm text-muted-foreground">
-            16 capítulos, prólogo, epílogo e uma carta final à leitora.
+            16 capítulos, prólogo, epílogo, carta à leitora e um bloco prático para vencer as crenças que seguram você.
           </p>
         </div>
       </section>
