@@ -24,6 +24,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { listServices } from "@/lib/booking.functions";
 import { chatWithAssistant } from "@/lib/ai.functions";
+import { ConstellationAvatar, ConstellationBg } from "@/components/Constellation";
 import { formatCurrencyCents } from "@/lib/dates";
 import { toast } from "sonner";
 import { BookingFlow } from "@/components/BookingFlow";
@@ -476,15 +477,41 @@ function HomePage() {
         </div>
       </section>
 
+      {/* Em breve: livro + teste */}
+      <section id="em-breve" className="relative overflow-hidden bg-[#0d0a08] py-20 md:py-28">
+        <ConstellationBg density={0.8} />
+        <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-[0.8fr_1.2fr]">
+          <img src="/images/livro/capa.jpg" alt="Capa do livro A mulher que se reconstrói" className="mx-auto w-52 rounded-sm shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-gold/30 md:w-64" loading="lazy" />
+          <div className="text-center md:text-left">
+            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Em breve</span>
+            <h2 className="mt-4 font-serif text-4xl text-[#f3ebdf] md:text-5xl">A mulher que se reconstrói</h2>
+            <p className="mt-5 leading-relaxed text-[#cfc0ae]">
+              O meu primeiro livro está chegando. Antes dele, descubra no teste gratuito até onde o piloto automático
+              e as dores guardadas estão dirigindo a sua vida.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row md:justify-start">
+              <Button asChild size="lg" className="bg-gradient-to-r from-[#ff4f7b] to-[#e3a98f] text-white hover:opacity-90">
+                <a href="/teste">Fazer o teste gratuito</a>
+              </Button>
+              <Button asChild size="lg" variant="outline" className="border-gold/50 bg-transparent text-[#f3ebdf] hover:bg-gold/10">
+                <a href="/livro">Garantir a prévia do livro</a>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* AI Assistant */}
-      <section id="assistente" className="relative bg-secondary py-16 md:py-24">
-        <div className="mx-auto max-w-4xl px-6">
+      <section id="assistente" className="relative overflow-hidden bg-[#0d0a08] py-16 md:py-24">
+        <ConstellationBg />
+        <div className="relative mx-auto max-w-4xl px-6">
           <div className="mb-12 text-center">
-            <span className="text-xs font-semibold text-brown-light">Assistente virtual</span>
-            <h2 className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
+            <ConstellationAvatar size={72} className="mx-auto mb-4 drop-shadow-[0_0_24px_rgba(255,79,123,0.25)]" />
+            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Assistente virtual</span>
+            <h2 className="mt-4 font-serif text-4xl font-semibold text-[#f3ebdf] md:text-5xl">
               Tire suas dúvidas com a IA
             </h2>
-            <p className="mt-4 text-muted-foreground">
+            <p className="mt-4 text-[#cfc0ae]">
               Converse com nossa assistente para tirar dúvidas e descobrir o procedimento ideal.
             </p>
           </div>
@@ -640,10 +667,18 @@ function BookingAssistant() {
   ];
 
   return (
-    <Card className="flex h-[520px] flex-col overflow-hidden border border-border/60 bg-card/80 shadow-card">
+    <Card className="flex h-[520px] flex-col overflow-hidden border border-gold/30 bg-card/95 shadow-card">
+      <div className="flex items-center gap-3 border-b border-border/60 px-5 py-3">
+        <ConstellationAvatar size={36} />
+        <div>
+          <p className="font-serif text-base text-foreground">Assistente Sabrine Beauty</p>
+          <p className="text-xs text-muted-foreground">Online agora</p>
+        </div>
+      </div>
       <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto p-6">
         {messages.map((m, i) => (
-          <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
+          <div key={i} className={m.role === "user" ? "flex justify-end" : "flex items-start justify-start gap-2"}>
+            {m.role !== "user" && <ConstellationAvatar size={30} className="mt-0.5 shrink-0" />}
             <div
               className={
                 m.role === "user"

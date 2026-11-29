@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CartaoRouteImport } from './routes/cartao'
 import { Route as LivroRouteImport } from './routes/livro'
+import { Route as TesteRouteImport } from './routes/teste'
 import { Route as AdminSetupRouteImport } from './routes/admin.setup'
 import { Route as PagamentoFalhaRouteImport } from './routes/pagamento.falha'
 import { Route as PagamentoSucessoRouteImport } from './routes/pagamento.sucesso'
@@ -38,6 +39,11 @@ const CartaoRoute = CartaoRouteImport.update({
 const LivroRoute = LivroRouteImport.update({
   id: '/livro',
   path: '/livro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TesteRoute = TesteRouteImport.update({
+  id: '/teste',
+  path: '/teste',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminSetupRoute = AdminSetupRouteImport.update({
@@ -78,6 +84,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/cartao': typeof CartaoRoute
   '/livro': typeof LivroRoute
+  '/teste': typeof TesteRoute
   '/admin/setup': typeof AdminSetupRoute
   '/pagamento/falha': typeof PagamentoFalhaRoute
   '/pagamento/sucesso': typeof PagamentoSucessoRoute
@@ -90,6 +97,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRouteWithChildren
   '/cartao': typeof CartaoRoute
   '/livro': typeof LivroRoute
+  '/teste': typeof TesteRoute
   '/admin/setup': typeof AdminSetupRoute
   '/pagamento/falha': typeof PagamentoFalhaRoute
   '/pagamento/sucesso': typeof PagamentoSucessoRoute
@@ -103,6 +111,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/cartao': typeof CartaoRoute
   '/livro': typeof LivroRoute
+  '/teste': typeof TesteRoute
   '/admin/setup': typeof AdminSetupRoute
   '/pagamento/falha': typeof PagamentoFalhaRoute
   '/pagamento/sucesso': typeof PagamentoSucessoRoute
@@ -117,6 +126,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/cartao'
     | '/livro'
+    | '/teste'
     | '/admin/setup'
     | '/pagamento/falha'
     | '/pagamento/sucesso'
@@ -129,6 +139,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/cartao'
     | '/livro'
+    | '/teste'
     | '/admin/setup'
     | '/pagamento/falha'
     | '/pagamento/sucesso'
@@ -141,6 +152,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/cartao'
     | '/livro'
+    | '/teste'
     | '/admin/setup'
     | '/pagamento/falha'
     | '/pagamento/sucesso'
@@ -154,6 +166,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   CartaoRoute: typeof CartaoRoute
   LivroRoute: typeof LivroRoute
+  TesteRoute: typeof TesteRoute
   PagamentoFalhaRoute: typeof PagamentoFalhaRoute
   PagamentoSucessoRoute: typeof PagamentoSucessoRoute
   ApiPublicLembretesRoute: typeof ApiPublicLembretesRoute
@@ -189,6 +202,13 @@ declare module '@tanstack/react-router' {
       path: '/livro'
       fullPath: '/livro'
       preLoaderRoute: typeof LivroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/teste': {
+      id: '/teste'
+      path: '/teste'
+      fullPath: '/teste'
+      preLoaderRoute: typeof TesteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/setup': {
@@ -251,6 +271,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   CartaoRoute: CartaoRoute,
   LivroRoute: LivroRoute,
+  TesteRoute: TesteRoute,
   PagamentoFalhaRoute: PagamentoFalhaRoute,
   PagamentoSucessoRoute: PagamentoSucessoRoute,
   ApiPublicLembretesRoute: ApiPublicLembretesRoute,

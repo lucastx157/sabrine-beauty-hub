@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
-import { ArrowLeft, BookOpen, Copy, Gift, Heart, MessageCircle, Sparkles } from "lucide-react";
+import { ArrowLeft, BookOpen, Copy, Heart, MessageCircle, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,11 +11,11 @@ const WHATSAPP_NUMBER = "5537998598753";
 export const Route = createFileRoute("/livro")({
   head: () => ({
     meta: [
-      { title: "A mulher que se reconstrói | Livro de Sabrine Silveira" },
+      { title: "A mulher que se reconstrói | Livro de Sabrine" },
       {
         name: "description",
         content:
-          "O livro de Sabrine Silveira: dez anos de beleza, o silêncio, a fé e a reconstrução. Edição digital com fotografias da autora.",
+          "O livro de Sabrine: dez anos de beleza, o silêncio, a fé e a reconstrução. Edição digital com fotografias da autora.",
       },
       { property: "og:title", content: "A mulher que se reconstrói" },
       { property: "og:description", content: "Uma história real sobre recomeçar sem apagar a própria história." },
@@ -27,20 +27,20 @@ export const Route = createFileRoute("/livro")({
   component: LivroPage,
 });
 
-type OfertaId = "livro" | "kit";
+type OfertaId = "previa";
 
+// Valor simbólico da prévia (confirmar com a Sabrine)
 const OFERTAS: Record<OfertaId, { nome: string; preco: number; txid: string; itens: string[] }> = {
-  livro: {
-    nome: "Livro digital",
-    preco: 4700,
-    txid: "LIVRO",
-    itens: ["Livro completo em PDF, 61 páginas", "Fotografias da autora", "Roteiros de reflexão em cada capítulo"],
-  },
-  kit: {
-    nome: "Kit Reconstrução",
-    preco: 9700,
-    txid: "KIT",
-    itens: ["Livro completo em PDF", "Caderno da Reconstrução", "Agenda 2027"],
+  previa: {
+    nome: "Prévia exclusiva",
+    preco: 990,
+    txid: "PREVIA",
+    itens: [
+      "“Por que eu escrevo”, a abertura do livro",
+      "O prólogo e o primeiro capítulo completos",
+      "O capítulo “O piloto automático”",
+      "Lista VIP: você recebe o livro completo em primeira mão no lançamento",
+    ],
   },
 };
 
@@ -55,10 +55,10 @@ const PARTES = [
 const brl = (c: number) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 function LivroPage() {
-  const [oferta, setOferta] = useState<OfertaId>("livro");
-  const [presente, setPresente] = useState(false);
+  const [oferta, setOferta] = useState<OfertaId>("previa");
+  const presente = false;
   const [nome, setNome] = useState("");
-  const [presenteada, setPresenteada] = useState("");
+  const presenteada = "";
 
   const o = OFERTAS[oferta];
   const codigo = useMemo(() => pixCopiaECola(o.preco, o.txid + (presente ? "PRESENTE" : "")), [o, presente]);
@@ -97,25 +97,22 @@ function LivroPage() {
           </Link>
           <div className="mt-12 grid items-center gap-12 md:grid-cols-[1.1fr_0.9fr]">
             <div>
-              <p className="text-xs uppercase tracking-[0.3em] text-gold">O livro de Sabrine Silveira</p>
+              <p className="text-xs uppercase tracking-[0.3em] text-gold">Em breve · O livro de Sabrine</p>
               <h1 className="mt-4 font-serif text-5xl leading-tight md:text-6xl">A mulher que se reconstrói</h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/80">
                 Dez anos de beleza, mais de seis mil atendimentos e uma pausa que mudou tudo. Uma história real sobre
                 recomeçar sem apagar a própria história.
               </p>
+              <p className="mt-4 max-w-xl leading-relaxed text-primary-foreground/70">
+                Antes do lançamento, você pode ler o começo. Garanta a prévia por um valor simbólico e entre na lista VIP:
+                quem tem a prévia recebe o livro completo em primeira mão.
+              </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button asChild size="lg" className="bg-gold text-primary hover:bg-gold/90">
-                  <a href="#comprar">Quero o meu</a>
+                  <a href="#comprar">Quero a prévia</a>
                 </Button>
-                <Button
-                  asChild
-                  size="lg"
-                  variant="outline"
-                  className="border-gold/50 bg-transparent text-primary-foreground hover:bg-gold/10"
-                >
-                  <a href="#comprar" onClick={() => setPresente(true)}>
-                    <Gift className="mr-2 h-4 w-4" /> Dar de presente
-                  </a>
+                <Button asChild size="lg" variant="outline" className="border-gold/50 bg-transparent text-primary-foreground hover:bg-gold/10">
+                  <a href="/teste">Fazer o teste gratuito</a>
                 </Button>
               </div>
             </div>
@@ -166,13 +163,13 @@ function LivroPage() {
       <section className="mx-auto grid max-w-5xl items-center gap-10 px-6 py-20 md:grid-cols-2">
         <img
           src="/images/livro/autora.jpg"
-          alt="Sabrine Silveira"
+          alt="Sabrine"
           className="w-full rounded-2xl object-cover"
           loading="lazy"
         />
         <div>
           <p className="text-xs uppercase tracking-[0.3em] text-gold-dark">A autora</p>
-          <h2 className="mt-3 font-serif text-3xl text-foreground">Sabrine Silveira</h2>
+          <h2 className="mt-3 font-serif text-3xl text-foreground">Sabrine</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             Especialista em sobrancelhas e micropigmentação, fundadora da Sabrine Beauty. Dez anos de profissão, nove de
             empresa e mais de seis mil atendimentos. Escreveu este livro para a mulher que está pensando em desistir e
@@ -184,8 +181,8 @@ function LivroPage() {
       {/* Compra */}
       <section id="comprar" className="bg-primary py-20 text-primary-foreground">
         <div className="mx-auto max-w-5xl px-6">
-          <h2 className="text-center font-serif text-4xl">Escolha a sua edição</h2>
-          <div className="mt-12 grid gap-6 md:grid-cols-2">
+          <h2 className="text-center font-serif text-4xl">Prévia exclusiva</h2>
+          <div className="mx-auto mt-12 grid max-w-xl gap-6">
             {(Object.keys(OFERTAS) as OfertaId[]).map((id) => {
               const of = OFERTAS[id];
               const ativo = oferta === id;
@@ -200,9 +197,7 @@ function LivroPage() {
                 >
                   <div className="flex items-center justify-between">
                     <p className="font-serif text-2xl">{of.nome}</p>
-                    {id === "kit" && (
-                      <span className="rounded-full bg-gold px-3 py-1 text-xs font-medium text-primary">Completo</span>
-                    )}
+                    <span className="rounded-full bg-gold px-3 py-1 text-xs font-medium text-primary">Valor simbólico</span>
                   </div>
                   <p className="mt-4 font-serif text-4xl text-gold">{brl(of.preco)}</p>
                   <ul className="mt-6 space-y-2 text-sm text-primary-foreground/80">
@@ -217,34 +212,14 @@ function LivroPage() {
             })}
           </div>
 
-          <div className="mt-10 rounded-2xl border border-primary-foreground/15 p-8">
-            <label className="flex cursor-pointer items-center gap-3">
-              <input
-                type="checkbox"
-                checked={presente}
-                onChange={(e) => setPresente(e.target.checked)}
-                className="h-5 w-5 accent-[#C5A36B]"
-              />
-              <span className="flex items-center gap-2 font-medium">
-                <Gift className="h-4 w-4 text-gold" /> É para presentear (inclui cartão-presente personalizado)
-              </span>
-            </label>
-
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
+          <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-primary-foreground/15 p-8">
+            <div className="mx-auto grid max-w-sm gap-4">
               <Input
                 placeholder="Seu nome"
                 value={nome}
                 onChange={(e) => setNome(e.target.value)}
                 className="border-primary-foreground/20 bg-transparent text-primary-foreground placeholder:text-primary-foreground/40"
               />
-              {presente && (
-                <Input
-                  placeholder="Nome de quem vai receber"
-                  value={presenteada}
-                  onChange={(e) => setPresenteada(e.target.value)}
-                  className="border-primary-foreground/20 bg-transparent text-primary-foreground placeholder:text-primary-foreground/40"
-                />
-              )}
             </div>
 
             <div className="mt-8 grid items-center gap-8 md:grid-cols-[auto_1fr]">
@@ -268,7 +243,7 @@ function LivroPage() {
                   </Button>
                 </div>
                 <p className="mt-6 text-sm text-primary-foreground/70">
-                  2. Envie o comprovante pelo WhatsApp. Você recebe o material no mesmo dia.
+                  2. Envie o comprovante pelo WhatsApp. Você recebe a prévia no mesmo dia.
                 </p>
                 <Button asChild size="lg" className="mt-3 w-full bg-[#25D366] text-white hover:bg-[#1ebe5b]">
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
@@ -280,7 +255,7 @@ function LivroPage() {
           </div>
 
           <p className="mt-10 flex items-center justify-center gap-2 text-sm text-primary-foreground/60">
-            <Heart className="h-4 w-4 text-gold" /> Quem compra entra no Clube de Leitura de 7 dias com a autora.
+            <Heart className="h-4 w-4 text-gold" /> Você recebe a prévia pelo WhatsApp e entra na lista VIP do lançamento.
           </p>
         </div>
       </section>
