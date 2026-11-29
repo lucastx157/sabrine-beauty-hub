@@ -33,13 +33,14 @@ type OfertaId = "previa";
 const OFERTAS: Record<OfertaId, { nome: string; preco: number; txid: string; itens: string[] }> = {
   previa: {
     nome: "Prévia exclusiva",
-    preco: 990,
+    preco: 1990,
     txid: "PREVIA",
     itens: [
       "“Por que eu escrevo”, a abertura do livro",
       "O prólogo e o primeiro capítulo completos",
       "O capítulo “O piloto automático”",
       "Lista VIP: você recebe o livro completo em primeira mão no lançamento",
+      "Acesso aos Melhores Amigos (Close Friends) do Instagram da Sabrine, com bastidores e conteúdos exclusivos até o lançamento",
     ],
   },
 };
@@ -58,6 +59,7 @@ function LivroPage() {
   const [oferta, setOferta] = useState<OfertaId>("previa");
   const presente = false;
   const [nome, setNome] = useState("");
+  const [insta, setInsta] = useState("");
   const presenteada = "";
 
   const o = OFERTAS[oferta];
@@ -66,6 +68,7 @@ function LivroPage() {
   const mensagem = [
     `Olá, Sabrine! Acabei de pagar o ${o.nome} (${brl(o.preco)}) pelo site.`,
     nome ? `Meu nome: ${nome}.` : "",
+    insta ? `Meu Instagram para os Melhores Amigos: ${insta.startsWith("@") ? insta : "@" + insta}.` : "",
     presente ? `É para presentear${presenteada ? `: ${presenteada}` : ""}. Quero o cartão-presente.` : "",
     "Segue o comprovante.",
   ]
@@ -104,7 +107,7 @@ function LivroPage() {
                 recomeçar sem apagar a própria história.
               </p>
               <p className="mt-4 max-w-xl leading-relaxed text-primary-foreground/70">
-                Antes do lançamento, você pode ler o começo. Garanta a prévia por um valor simbólico e entre na lista VIP:
+                Antes do lançamento, você pode ler o começo. Garanta a prévia por um valor simbólico, entre na lista VIP e nos Melhores Amigos do Instagram:
                 quem tem a prévia recebe o livro completo em primeira mão.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
@@ -220,6 +223,12 @@ function LivroPage() {
                 onChange={(e) => setNome(e.target.value)}
                 className="border-primary-foreground/20 bg-transparent text-primary-foreground placeholder:text-primary-foreground/40"
               />
+              <Input
+                placeholder="Seu @ do Instagram (para os Melhores Amigos)"
+                value={insta}
+                onChange={(e) => setInsta(e.target.value)}
+                className="border-primary-foreground/20 bg-transparent text-primary-foreground placeholder:text-primary-foreground/40"
+              />
             </div>
 
             <div className="mt-8 grid items-center gap-8 md:grid-cols-[auto_1fr]">
@@ -255,7 +264,7 @@ function LivroPage() {
           </div>
 
           <p className="mt-10 flex items-center justify-center gap-2 text-sm text-primary-foreground/60">
-            <Heart className="h-4 w-4 text-gold" /> Você recebe a prévia pelo WhatsApp e entra na lista VIP do lançamento.
+            <Heart className="h-4 w-4 text-gold" /> Você recebe a prévia pelo WhatsApp, entra na lista VIP e nos Melhores Amigos do Instagram.
           </p>
         </div>
       </section>
