@@ -20,6 +20,7 @@ export type Database = {
           updated_at: string | null
           value: string
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string | null
@@ -42,6 +43,7 @@ export type Database = {
           slot_interval_minutes: number
           start_time: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           created_at?: string | null
@@ -71,6 +73,7 @@ export type Database = {
           is_blocked: boolean
           start_time: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           available_date: string
@@ -113,6 +116,7 @@ export type Database = {
           status: string
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number | null
           attendee_name?: string | null
@@ -194,6 +198,7 @@ export type Database = {
           sort_order: number | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           active?: boolean | null
           category?: string | null
@@ -236,6 +241,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -260,6 +266,7 @@ export type Database = {
           status_payload: Json | null
           updated_at: string | null
         }
+        ComputedFields: never
         Insert: {
           booking_id?: string | null
           created_at?: string | null
@@ -302,6 +309,7 @@ export type Database = {
           processing_error: string | null
           received_at: string | null
         }
+        ComputedFields: never
         Insert: {
           delivery_id?: string | null
           event?: string | null
@@ -336,7 +344,10 @@ export type Database = {
       }
       is_booking_datetime_after_hours: {
         Args: {
-          _booking: Database["public"]["Tables"]["bookings"]["Row"]
+          _booking: Omit<
+            Database["public"]["Tables"]["bookings"]["Row"],
+            Database["public"]["Tables"]["bookings"]["ComputedFields"]
+          >
           _hours: number
         }
         Returns: boolean
