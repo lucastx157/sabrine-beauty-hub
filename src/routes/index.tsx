@@ -541,14 +541,27 @@ function HomePage() {
       {/* Special services & mentorias */}
       <section id="mentoria" className="relative py-16 md:py-24">
         <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-16 text-center">
-            <span className="text-xs font-semibold text-brown-light">Atendimento exclusivo</span>
-            <h2 className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
-              Serviços Especiais &amp; Mentorias
-            </h2>
-            <p className="mt-4 text-muted-foreground">
-              Procedimentos de alta durabilidade e mentorias profissionais sob consulta direta.
-            </p>
+          <div className="mb-16 grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            <div className="relative mx-auto w-full max-w-sm">
+              <div className="absolute -inset-3 rounded-[2rem] bg-[radial-gradient(circle_at_50%_30%,rgba(197,163,107,0.35),transparent_70%)] blur-xl" aria-hidden="true" />
+              <img
+                src="/images/sabrine-mentoria.jpg"
+                alt="Sabrine, mentora da Sabrine Beauty"
+                width={928}
+                height={1152}
+                loading="lazy"
+                className="relative aspect-[4/5] w-full rounded-[1.75rem] border border-gold/40 object-cover object-top shadow-[0_30px_70px_-30px_rgba(23,20,18,0.55)]"
+              />
+            </div>
+            <div className="text-center md:text-left">
+              <span className="text-xs font-semibold text-brown-light">Atendimento exclusivo</span>
+              <h2 className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
+                Serviços Especiais &amp; Mentorias
+              </h2>
+              <p className="mt-4 text-muted-foreground">
+                Procedimentos de alta durabilidade e mentorias profissionais sob consulta direta.
+              </p>
+            </div>
           </div>
           <div className="grid gap-8 md:grid-cols-3">
             {specialServices.map((item) => (
