@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, ChevronLeft, ChevronRight, Images, Instagram, X } from "lucide-react";
-import { listPublicTransformations } from "@/lib/transformations.functions";
+import { transformationsQueryOptions } from "@/lib/transformations.queries";
 import {
   filterTransformations,
   transformationCategoryLabels,
@@ -10,12 +10,6 @@ import {
   type TransformationFilter,
 } from "@/lib/transformations";
 import { Button } from "@/components/ui/button";
-
-export const transformationsQueryOptions = queryOptions({
-  queryKey: ["micropigmentation-transformations"],
-  queryFn: () => listPublicTransformations(),
-  staleTime: 5 * 60 * 1000,
-});
 
 const filters: { value: TransformationFilter; label: string }[] = [
   { value: "todas", label: "Todas" },
@@ -32,16 +26,21 @@ export function TransformationsGallery({ onBook }: { onBook: () => void }) {
   if (transformations.length === 0) return null;
 
   return (
-    <section id="transformacoes" aria-labelledby="transformacoes-title" className="border-y border-border/60 bg-secondary py-16 md:py-24">
+    <section id="transformacoes" aria-labelledby="transformacoes-title" className="dark border-y border-gold/30 bg-background py-16 text-foreground md:py-24">
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="mb-10 text-center">
-          <span className="text-xs font-semibold text-brown-light">Antes &amp; depois</span>
-          <h2 id="transformacoes-title" className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
-            Transformações em <span className="italic">Micropigmentação</span>
+          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Antes &amp; depois reais</span>
+          <h2 id="transformacoes-title" className="mx-auto mt-4 max-w-4xl font-serif text-4xl font-semibold text-foreground md:text-5xl">
+            Transformações que devolvem a autoestima
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-muted-foreground">
-            Resultados reais de sobrancelhas e lábios, escolhidos pela Sabrine.
+          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+            Micropigmentação de sobrancelhas e lábios com naturalidade, técnica e cuidado em cada detalhe. Resultados reais de clientes da Sabrine.
           </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2" aria-label="Diferenciais da Sabrine">
+            {["+6 mil atendimentos", "10 anos de experiência", "Resultado natural"].map((label) => (
+              <span key={label} className="rounded-full border border-gold/40 bg-card px-3 py-1.5 text-[11px] font-medium text-gold sm:text-xs">{label}</span>
+            ))}
+          </div>
         </div>
 
         <div className="mb-8 flex justify-center gap-5 sm:gap-8" aria-label="Filtrar transformações">
@@ -93,6 +92,11 @@ export function TransformationsGallery({ onBook }: { onBook: () => void }) {
                   decoding="async"
                   className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                 />
+                {item.id === transformations[0]?.id && (
+                  <span className="absolute left-1.5 top-1.5 rounded-sm border border-gold/40 bg-background/90 px-1.5 py-0.5 text-[9px] font-semibold text-gold sm:left-2 sm:top-2 sm:px-2 sm:text-[10px]">
+                    Destaque
+                  </span>
+                )}
                 {item.afterImageUrl && (
                   <span className="absolute bottom-1.5 right-1.5 rounded-sm bg-background/90 px-1.5 py-0.5 text-[9px] font-semibold text-foreground sm:bottom-2 sm:right-2 sm:px-2 sm:text-[10px]">
                     Antes / depois
@@ -103,11 +107,14 @@ export function TransformationsGallery({ onBook }: { onBook: () => void }) {
           </div>
         )}
 
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button size="lg" onClick={onBook} className="w-full sm:w-auto">
-            Quero minha transformação <ArrowRight />
-          </Button>
-          <Button asChild size="lg" variant="outline" className="w-full sm:w-auto">
+        <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <div className="w-full text-center sm:w-auto">
+            <Button size="lg" onClick={onBook} className="w-full border border-gold/40 bg-gold text-brown hover:bg-gold/90 sm:w-auto">
+              Quero minha transformação <ArrowRight />
+            </Button>
+            <p className="mt-2 text-[11px] text-muted-foreground">Agenda com horários limitados — garanta o seu.</p>
+          </div>
+          <Button asChild size="lg" variant="outline" className="w-full border-gold/40 sm:w-auto">
             <a href="https://instagram.com/sabrine_sobrancelhas" target="_blank" rel="noreferrer">
               <Instagram /> Ver mais no Instagram
             </a>
@@ -223,6 +230,7 @@ function BeforeAfterComparator({ item }: { item: Transformation }) {
       </div>
       <span className="pointer-events-none absolute left-3 top-3 rounded-sm bg-background/90 px-2 py-1 text-xs font-semibold text-foreground">Depois</span>
       <span className="pointer-events-none absolute right-3 top-3 rounded-sm bg-background/90 px-2 py-1 text-xs font-semibold text-foreground">Antes</span>
+      <span className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-gold/40 bg-background/90 px-3 py-1.5 text-xs font-medium text-foreground">Arraste para comparar</span>
       <input
         type="range"
         min="0"

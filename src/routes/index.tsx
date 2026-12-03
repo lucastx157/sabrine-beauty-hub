@@ -31,7 +31,8 @@ import { BookingFlow } from "@/components/BookingFlow";
 import { CinematicHero } from "@/components/CinematicHero";
 import { LeadForm, LEAD_INTERESTS } from "@/components/LeadForm";
 import { RealPhotoSeal, isRealPhoto } from "@/components/RealPhotoSeal";
-import { TransformationsGallery, transformationsQueryOptions } from "@/components/TransformationsGallery";
+import { TransformationsGallery } from "@/components/TransformationsGallery";
+import { transformationsQueryOptions } from "@/lib/transformations.queries";
 
 const servicesQueryOptions = queryOptions({
   queryKey: ["services"],
@@ -199,6 +200,7 @@ function HomePage() {
           <a href="#" className="font-serif text-lg font-semibold text-foreground md:text-2xl" aria-label="Sabrine Beauty — início">Sabrine Beauty<span className="text-gold">.</span></a>
           <nav aria-label="Navegação principal" className="hidden items-center gap-7 text-sm text-muted-foreground lg:flex">
             <a href="#servicos" className="hover:text-foreground">Procedimentos</a>
+            <a href="#transformacoes" className="hover:text-foreground">Transformações</a>
             <a href="#sobre" className="hover:text-foreground">A Sabrine</a>
             <a href="#resultados" className="hover:text-foreground">Resultados</a>
             <a href="#mentoria" className="hover:text-foreground">Mentoria</a>
@@ -210,7 +212,7 @@ function HomePage() {
           </div>
         </div>
         {menuOpen && <nav id="mobile-menu" aria-label="Navegação no celular" className="grid gap-1 border-t border-border px-5 py-3 lg:hidden">
-          {[["#servicos", "Procedimentos"], ["#contato", "Fale com a Sabrine"], ["#sobre", "A Sabrine"], ["#resultados", "Resultados"], ["#mentoria", "Mentoria"], ["#assistente", "Assistente"]].map(([href, label]) => <Button key={href} asChild variant="ghost" className="justify-start" onClick={() => setMenuOpen(false)}><a href={href}>{label}</a></Button>)}
+          {[["#servicos", "Procedimentos"], ["#transformacoes", "Transformações"], ["#contato", "Fale com a Sabrine"], ["#sobre", "A Sabrine"], ["#resultados", "Resultados"], ["#mentoria", "Mentoria"], ["#assistente", "Assistente"]].map(([href, label]) => <Button key={href} asChild variant="ghost" className="justify-start" onClick={() => setMenuOpen(false)}><a href={href}>{label}</a></Button>)}
           <Button asChild variant="ghost" className="justify-start text-gold-dark" onClick={() => setMenuOpen(false)}><Link to="/cartao">Cartão Brow Beauty</Link></Button>
           <Button asChild variant="ghost" className="justify-start"><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">Contato <Phone /></a></Button>
         </nav>}
@@ -267,6 +269,11 @@ function HomePage() {
                   <p className="mt-4 flex-1 text-sm text-muted-foreground">{service.description}</p>
                   {service.price_note && (
                     <p className="mt-3 text-xs text-muted-foreground">{service.price_note}</p>
+                  )}
+                  {service.name.trim().toLowerCase().startsWith("micropigmentação") && (
+                    <Button asChild variant="link" className="mt-3 h-auto justify-start px-0 text-xs">
+                      <a href="#transformacoes">Ver transformações reais <ArrowRight /></a>
+                    </Button>
                   )}
                   <Button variant="outline" className="mt-6 rounded-md group/btn" onClick={() => goToBooking(service.id)}>
                     Escolher horário
