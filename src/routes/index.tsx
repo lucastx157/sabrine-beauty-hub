@@ -31,6 +31,7 @@ import { BookingFlow } from "@/components/BookingFlow";
 import { CinematicHero } from "@/components/CinematicHero";
 import { LeadForm, LEAD_INTERESTS } from "@/components/LeadForm";
 import { RealPhotoSeal, isRealPhoto } from "@/components/RealPhotoSeal";
+import { TransformationsGallery, transformationsQueryOptions } from "@/components/TransformationsGallery";
 
 const servicesQueryOptions = queryOptions({
   queryKey: ["services"],
@@ -64,7 +65,10 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  loader: ({ context }) => context.queryClient.ensureQueryData(servicesQueryOptions),
+  loader: ({ context }) => Promise.all([
+    context.queryClient.ensureQueryData(servicesQueryOptions),
+    context.queryClient.ensureQueryData(transformationsQueryOptions),
+  ]),
   component: HomePage,
 });
 
@@ -323,6 +327,8 @@ function HomePage() {
           </div>
         </div>
       </section>
+
+      <TransformationsGallery onBook={() => goToBooking()} />
 
       {/* Contato para retorno */}
       <section id="contato" className="relative scroll-mt-24 py-16 md:py-24">

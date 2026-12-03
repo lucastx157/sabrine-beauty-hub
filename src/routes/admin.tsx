@@ -26,6 +26,7 @@ import { formatDisplayDate, formatCurrencyCents, formatPhone } from "@/lib/dates
 import { addDays, format, startOfWeek } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { LeadsPanel } from "@/components/admin/LeadsPanel";
+import { TransformationsPanel } from "@/components/admin/TransformationsPanel";
 
 export const Route = createFileRoute("/admin")({
   head: () => ({
@@ -163,12 +164,13 @@ function AdminDashboard() {
 
         <Tabs defaultValue="week" className="space-y-4">
         <InstallHint />
-          <TabsList className="grid w-full grid-cols-5 rounded-full bg-secondary p-1 text-xs sm:text-sm">
+          <TabsList className="grid h-auto w-full grid-cols-3 rounded-2xl bg-secondary p-1 text-[11px] sm:grid-cols-6 sm:rounded-full sm:text-sm">
             <TabsTrigger value="week" className="rounded-full">Semana</TabsTrigger>
             <TabsTrigger value="bookings" className="rounded-full">
               Pedidos{newCount > 0 ? ` (${newCount})` : ""}
             </TabsTrigger>
             <TabsTrigger value="reminders" className="rounded-full">Lembretes</TabsTrigger>
+            <TabsTrigger value="transformations" className="rounded-full">Transformações</TabsTrigger>
             <TabsTrigger value="leads" className="rounded-full">Contatos</TabsTrigger>
             <TabsTrigger value="config" className="rounded-full">Ajustes</TabsTrigger>
           </TabsList>
@@ -181,6 +183,9 @@ function AdminDashboard() {
           </TabsContent>
           <TabsContent value="reminders">
             <RemindersPanel />
+          </TabsContent>
+          <TabsContent value="transformations">
+            <TransformationsPanel />
           </TabsContent>
           <TabsContent value="leads">
             <LeadsPanel />

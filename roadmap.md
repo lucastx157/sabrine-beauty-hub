@@ -1,5 +1,11 @@
 # Redesign Sabrine Beauty
 
+## Transformações em Micropigmentação
+- [ ] Criar tabela e armazenamento privado com leitura pública apenas das transformações visíveis.
+- [ ] Criar aba no painel para envio múltiplo comprimido, antes/depois, edição, ordem, visibilidade e exclusão.
+- [ ] Criar seção pública filtrável após os serviços, com visual de Instagram, visualização em tela cheia e comparador.
+- [ ] Testar no celular e computador, remover dados de teste e verificar que agenda/preços/demais seções não mudaram.
+
 ## Bloqueio imediato de pedidos
 - [x] Bloquear pedidos Pix/cartão de forma atômica e refletir ocupação na agenda pública.
 - [x] Exibir cliente, procedimento e situação na Semana; atualizar Pedidos e Lembretes.

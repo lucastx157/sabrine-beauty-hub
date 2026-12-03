@@ -180,6 +180,83 @@ export type Database = {
           },
         ]
       }
+      leads: {
+        Row: {
+          admin_note: string | null
+          city: string | null
+          created_at: string
+          follow_up_on: string | null
+          id: string
+          interest: string | null
+          message: string | null
+          name: string
+          source: string | null
+          status: string
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          city?: string | null
+          created_at?: string
+          follow_up_on?: string | null
+          id?: string
+          interest?: string | null
+          message?: string | null
+          name: string
+          source?: string | null
+          status?: string
+          whatsapp: string
+        }
+        Update: {
+          admin_note?: string | null
+          city?: string | null
+          created_at?: string
+          follow_up_on?: string | null
+          id?: string
+          interest?: string | null
+          message?: string | null
+          name?: string
+          source?: string | null
+          status?: string
+          whatsapp?: string
+        }
+        Relationships: []
+      }
+      micropigmentation_transformations: {
+        Row: {
+          after_image_path: string | null
+          caption: string | null
+          category: string
+          created_at: string
+          id: string
+          image_path: string
+          sort_order: number
+          visible: boolean
+        }
+        ComputedFields: never
+        Insert: {
+          after_image_path?: string | null
+          caption?: string | null
+          category: string
+          created_at?: string
+          id?: string
+          image_path: string
+          sort_order?: number
+          visible?: boolean
+        }
+        Update: {
+          after_image_path?: string | null
+          caption?: string | null
+          category?: string
+          created_at?: string
+          id?: string
+          image_path?: string
+          sort_order?: number
+          visible?: boolean
+        }
+        Relationships: []
+      }
       services: {
         Row: {
           active: boolean | null
