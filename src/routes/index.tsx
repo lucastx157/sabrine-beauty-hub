@@ -195,7 +195,12 @@ function HomePage() {
   };
 
   return (
-    <div className="editorial-site relative min-h-screen bg-background">
+    <div className="editorial-site relative isolate min-h-screen bg-background">
+      {/* Fundo de constelação suave em todo o site: identidade tecnológica da IA Sabrine Beauty. */}
+      <div className="pointer-events-none fixed inset-0 -z-10 opacity-70" aria-hidden="true">
+        <div className="absolute inset-0 bg-[radial-gradient(60%_40%_at_15%_10%,rgba(197,163,107,0.14),transparent),radial-gradient(50%_40%_at_90%_60%,rgba(255,79,123,0.07),transparent)]" />
+        <ConstellationBg tone="light" density={0.6} />
+      </div>
       <header className="dark sticky top-0 z-40 border-b border-border bg-background/85 text-foreground backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 md:px-8 md:py-5">
           <a href="#" className="font-serif text-lg font-semibold text-foreground md:text-2xl" aria-label="Sabrine Beauty — início">Sabrine Beauty<span className="text-gold">.</span></a>
@@ -219,7 +224,7 @@ function HomePage() {
         </nav>}
       </header>
 
-      <CinematicHero onBook={() => goToBooking()} instagramUrl={INSTAGRAM_URL} />
+      <CinematicHero onBook={() => goToBooking()} instagramUrl={INSTAGRAM_URL} image="/images/sabrine-ensaio.jpg" />
 
       {/* Services */}
       <section id="servicos" className="relative py-16 md:py-24">
@@ -237,7 +242,7 @@ function HomePage() {
             {services.map((service) => (
               <Card
                 key={service.id}
-                className="group flex flex-col overflow-hidden border border-border/60 bg-card transition-colors hover:border-brown-light"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-gold/25 bg-card/80 shadow-[0_10px_40px_-24px_rgba(139,105,85,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-[0_24px_60px_-24px_rgba(197,163,107,0.6)]"
               >
                 {procedurePhoto(service.name) && (
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
@@ -399,7 +404,7 @@ function HomePage() {
       </section>
 
       {/* Awards */}
-      <section className="relative overflow-hidden bg-secondary py-16 md:py-24">
+      <section className="relative overflow-hidden bg-secondary/70 py-16 backdrop-blur-sm md:py-24">
         <div className="relative z-10 mx-auto max-w-7xl px-6">
           <div className="mb-16 text-center">
             <span className="text-xs font-semibold text-brown-light">Excelência e reconhecimento</span>
@@ -472,7 +477,7 @@ function HomePage() {
       </section>
 
       {/* Booking */}
-      <section id="agendamento" className="relative scroll-mt-20 border-y border-border bg-secondary py-16 md:py-24">
+      <section id="agendamento" className="relative scroll-mt-20 border-y border-gold/25 bg-secondary/70 py-16 backdrop-blur-sm md:py-24">
         <div className="relative mx-auto max-w-3xl px-4 md:px-6">
           <div className="mb-8 text-center">
             <span className="text-xs font-semibold text-brown-light">Agendamento online</span>

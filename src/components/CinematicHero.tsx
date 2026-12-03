@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { ConstellationBg } from "@/components/Constellation";
 
 type Props = {
   onBook: () => void;
@@ -284,6 +285,7 @@ export function CinematicHero({ onBook, instagramUrl, image = "/images/sabrine.j
           fetchPriority="high"
         />
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
+        <ConstellationBg density={0.9} className="opacity-70" />
         <div className="cinematic-scrim pointer-events-none absolute inset-0" />
         <div className="cinematic-grain pointer-events-none absolute inset-0" />
 

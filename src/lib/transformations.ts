@@ -12,6 +12,8 @@ export type Transformation = {
   createdAt: string;
   imageUrl: string;
   afterImageUrl: string | null;
+  /** Vídeo curto do resultado (opcional); a foto vira a capa. */
+  videoUrl?: string | null;
 };
 
 export const transformationCategoryLabels: Record<TransformationCategory, string> = {

@@ -5,6 +5,10 @@ import renovada from "@/assets/transformacoes/senhora-autoestima-renovada.jpg";
 import nuncaFoi from "@/assets/transformacoes/senhora-nunca-foi-so-sobrancelhas.jpg";
 import reageAi from "@/assets/transformacoes/senhora-reage-ai.jpg";
 import antesDepois from "@/assets/transformacoes/senhora-antes-e-depois.jpg";
+import falhasAntes from "@/assets/transformacoes/sobrancelha-falhas-antes.jpg";
+import falhasDepois from "@/assets/transformacoes/sobrancelha-falhas-depois.jpg";
+import investimento from "@/assets/transformacoes/sobrancelha-transformacao-investimento.jpg";
+import videoCapa from "@/assets/transformacoes/sobrancelha-video-capa.jpg";
 
 /**
  * Transformações reais tiradas do destaque "Transformação" do Instagram @sabrine_sobrancelhas.
@@ -16,10 +20,35 @@ export const FIXED_TRANSFORMATIONS: Transformation[] = [
   {
     ...base,
     id: "fixa-rejuvenescimento",
-    sortOrder: -6,
+    sortOrder: -10,
     imageUrl: antes,
     afterImageUrl: maravilhosa,
     caption: "Rejuvenescimento pelo olhar: assim ela chegou e assim ela saiu.",
+  },
+  {
+    ...base,
+    id: "fixa-falhas",
+    sortOrder: -9,
+    imageUrl: falhasAntes,
+    afterImageUrl: falhasDepois,
+    caption: "Sobrancelhas ralinhas e com falhas: antes e depois da micropigmentação.",
+  },
+  {
+    ...base,
+    id: "fixa-video",
+    sortOrder: -8,
+    imageUrl: videoCapa,
+    afterImageUrl: null,
+    videoUrl: "/images/transformacao-sobrancelha-video.mp4",
+    caption: "Resultado em vídeo: micropigmentação de sobrancelhas.",
+  },
+  {
+    ...base,
+    id: "fixa-investimento",
+    sortOrder: -7,
+    imageUrl: investimento,
+    afterImageUrl: null,
+    caption: "Transformação: micropigmentação é investimento.",
   },
   {
     ...base,
