@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Check, Copy, AlertCircle, ShieldCheck, CreditCard, Users, CalendarClock, Timer, CalendarDays, Star } from "lucide-react";
+import { Check, Copy, AlertCircle, ShieldCheck, CreditCard, Users, CalendarClock, Timer, CalendarDays, Star, Bell, Sparkles, Volume2, VolumeX } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,9 @@ import { pointsForCents } from "@/lib/loyalty.functions";
 import { loadClient, saveClient } from "@/lib/client-storage";
 import { Link } from "@tanstack/react-router";
 import { toast } from "sonner";
+import { listDayNotices } from "@/lib/day-notices.functions";
+import { motivationFor } from "@/lib/motivation";
+import { isSoundOn, playSelect, playSuccess, playTap, setSoundOn } from "@/lib/sound";
 
 type Service = Awaited<ReturnType<typeof listServices>>[number];
 
@@ -92,6 +95,26 @@ export function BookingFlow({
     setDone(false);
   }, [selectedServiceId]);
 
+  // Avisos da Sabrine para cada dia exibido na agenda.
+  const firstDay = days[0]?.date;
+  const lastDay = days[days.length - 1]?.date;
+  const { data: notices = {} } = useQuery({
+    queryKey: ["day-notices", firstDay, lastDay],
+    queryFn: () => listDayNotices({ data: { from: firstDay!, to: lastDay! } }),
+    enabled: !!firstDay && !!lastDay,
+    staleTime: 60_000,
+    refetchInterval: 60_000,
+  });
+
+  const [soundOn, setSoundState] = useState(true);
+  useEffect(() => setSoundState(isSoundOn()), []);
+  const toggleSound = () => {
+    const next = !soundOn;
+    setSoundOn(next);
+    setSoundState(next);
+    if (next) playTap();
+  };
+
   // Agilidade: cliente que já agendou neste aparelho não precisa digitar de novo.
   useEffect(() => {
     const saved = loadClient();
@@ -107,6 +130,7 @@ export function BookingFlow({
   }, [days, date]);
 
   const pickTime = (t: string) => {
+    playSelect();
     setTime(t);
     // Leva a cliente direto para o próximo passo.
     requestAnimationFrame(() =>
@@ -239,6 +263,7 @@ export function BookingFlow({
       if (win) win.location.href = url;
       else window.location.href = url;
       setDone(true);
+      playSuccess();
       await queryClient.invalidateQueries({ queryKey: ["slots"] });
     } catch (e) {
       win?.close();
@@ -279,7 +304,7 @@ export function BookingFlow({
             <Button variant="outline"
               key={s.id}
               type="button"
-              onClick={() => onSelectService(s.id)}
+              onClick={() => { playTap(); onSelectService(s.id); }}
               className={`h-auto min-h-20 flex-col items-start whitespace-normal rounded-md border p-3 text-left text-sm transition-colors ${
                 s.id === selectedServiceId ? "border-primary bg-primary/10" : "border-border hover:border-primary/50"
               }`}
@@ -296,7 +321,19 @@ export function BookingFlow({
       {/* 2. Dia e horário */}
       {service && (
         <div>
-          <h3 className="mb-1 font-serif text-xl text-foreground">2. Dia e horário</h3>
+          <div className="mb-1 flex items-center justify-between gap-3">
+            <h3 className="font-serif text-xl text-foreground">2. Dia e horário</h3>
+            <button
+              type="button"
+              onClick={toggleSound}
+              aria-pressed={soundOn}
+              aria-label={soundOn ? "Desligar sons da agenda" : "Ligar sons da agenda"}
+              className="flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-[11px] text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {soundOn ? <Volume2 className="h-3.5 w-3.5" /> : <VolumeX className="h-3.5 w-3.5" />}
+              {soundOn ? "Som ligado" : "Som desligado"}
+            </button>
+          </div>
           <p className="mb-3 text-xs text-muted-foreground">Escolha o dia e toque em um horário livre.</p>
           {isLoading ? (
             <p className="animate-pulse text-sm text-muted-foreground">Carregando horários...</p>
@@ -315,8 +352,8 @@ export function BookingFlow({
                       type="button"
                       aria-label={`Dia ${p.label}${full ? " — agenda cheia" : ""}`}
                       aria-pressed={selected}
-                      onClick={() => { setDate(d); setTime(null); }}
-                      className={`flex w-16 shrink-0 snap-start flex-col items-center rounded-2xl border px-2 py-3 transition-all ${
+                      onClick={() => { playTap(); setDate(d); setTime(null); }}
+                      className={`relative flex w-16 shrink-0 snap-start flex-col items-center rounded-2xl border px-2 py-3 transition-all ${
                         selected
                           ? "border-primary bg-primary text-primary-foreground shadow-md"
                           : full
@@ -324,6 +361,11 @@ export function BookingFlow({
                             : "border-border bg-card text-foreground hover:border-primary/50"
                       }`}
                     >
+                      {notices[d] && (
+                        <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-gold text-brown shadow-md" aria-label="Este dia tem aviso">
+                          <Bell className="h-3 w-3 motion-safe:animate-pulse" aria-hidden="true" />
+                        </span>
+                      )}
                       <span className="text-[11px] uppercase tracking-wider opacity-80">{p.wd}</span>
                       <span className={`text-xl font-semibold leading-tight ${full && !selected ? "line-through decoration-destructive/70" : ""}`}>{p.day}</span>
                       <span className="text-[11px] opacity-80">{p.month}</span>
@@ -340,7 +382,34 @@ export function BookingFlow({
               <div className="mt-2 flex items-center gap-4 text-[11px] text-muted-foreground">
                 <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-success" /> Tem horário</span>
                 <span className="flex items-center gap-1.5"><span className="h-1.5 w-1.5 rounded-full bg-destructive/70" /> Agenda cheia</span>
+                {Object.keys(notices).length > 0 && (
+                  <span className="flex items-center gap-1.5"><Bell className="h-3 w-3 text-gold" aria-hidden="true" /> Tem aviso</span>
+                )}
               </div>
+              {date && (
+                <div key={date} className="mt-4 space-y-2 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
+                  {notices[date] && (
+                    <div role="status" className="flex gap-3 rounded-2xl border border-gold/50 bg-gold/10 p-3.5">
+                      <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gold text-brown">
+                        <Bell className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-[11px] font-semibold uppercase tracking-wider text-gold">Aviso da Sabrine · {dateParts(date).label}</p>
+                        <p className="mt-0.5 text-sm leading-relaxed text-foreground">{notices[date]}</p>
+                      </div>
+                    </div>
+                  )}
+                  <div className="flex gap-3 rounded-2xl border border-border bg-card/70 p-3.5">
+                    <span className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Mensagem do dia</p>
+                      <p className="mt-0.5 font-serif text-[15px] italic leading-relaxed text-foreground">{motivationFor(date)}</p>
+                    </div>
+                  </div>
+                </div>
+              )}
               {date && (
                 <div className="mt-4 grid grid-cols-3 gap-2 sm:grid-cols-5">
                   {(days.find((x) => x.date === date)?.times ?? []).map(({ time: t, occupied }) =>

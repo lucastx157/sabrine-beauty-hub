@@ -32,6 +32,7 @@ import { CinematicHero } from "@/components/CinematicHero";
 import { LeadForm, LEAD_INTERESTS } from "@/components/LeadForm";
 import { RealPhotoSeal, isRealPhoto } from "@/components/RealPhotoSeal";
 import { TransformationsGallery } from "@/components/TransformationsGallery";
+import { WelcomeConcierge } from "@/components/WelcomeConcierge";
 import { transformationsQueryOptions } from "@/lib/transformations.queries";
 
 const servicesQueryOptions = queryOptions({
@@ -602,6 +603,8 @@ function HomePage() {
           </p>
         </div>
       </footer>
+
+      <WelcomeConcierge />
 
       {/* Floating actions */}
       <div className="fixed bottom-4 right-4 z-30 flex flex-col gap-2 md:bottom-6 md:right-6">
