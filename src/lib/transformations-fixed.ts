@@ -9,6 +9,7 @@ import falhasAntes from "@/assets/transformacoes/sobrancelha-falhas-antes.jpg";
 import falhasDepois from "@/assets/transformacoes/sobrancelha-falhas-depois.jpg";
 import investimento from "@/assets/transformacoes/sobrancelha-transformacao-investimento.jpg";
 import videoCapa from "@/assets/transformacoes/sobrancelha-video-capa.jpg";
+import hydraGloss from "@/assets/transformacoes/labial-hydra-gloss-antes-depois.jpg";
 
 /**
  * Transformações reais tiradas do destaque "Transformação" do Instagram @sabrine_sobrancelhas.
@@ -81,5 +82,14 @@ export const FIXED_TRANSFORMATIONS: Transformation[] = [
     imageUrl: reageAi,
     afterImageUrl: null,
     caption: "Naturalidade que rejuvenesce.",
+  },
+  {
+    ...base,
+    id: "fixa-hydra-gloss",
+    category: "labial",
+    sortOrder: -1,
+    imageUrl: hydraGloss,
+    afterImageUrl: null,
+    caption: "Hydra Gloss: hidratação profunda labial, antes e depois.",
   },
 ];
