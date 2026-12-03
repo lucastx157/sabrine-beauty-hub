@@ -77,3 +77,23 @@ export function playSuccess() {
   [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => tone(f, i * 0.08, 0.35, 0.07, "triangle"));
   tone(2093, 0.34, 0.5, 0.025);
 }
+
+/** Abertura tecnológica da assistente: varredura suave + brilho. */
+export function playBoot() {
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime;
+  const osc = a.createOscillator();
+  const gain = a.createGain();
+  osc.type = "sine";
+  osc.frequency.setValueAtTime(220, t);
+  osc.frequency.exponentialRampToValueAtTime(880, t + 0.45);
+  gain.gain.setValueAtTime(0.0001, t);
+  gain.gain.exponentialRampToValueAtTime(0.05, t + 0.08);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.55);
+  osc.connect(gain).connect(a.destination);
+  osc.start(t);
+  osc.stop(t + 0.6);
+  tone(1318.5, 0.42, 0.4, 0.035);
+  tone(1760, 0.5, 0.5, 0.025);
+}

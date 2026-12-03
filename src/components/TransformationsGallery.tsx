@@ -3,6 +3,7 @@ import * as DialogPrimitive from "@radix-ui/react-dialog";
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { ArrowRight, ChevronLeft, ChevronRight, Images, Instagram, X } from "lucide-react";
 import { transformationsQueryOptions } from "@/lib/transformations.queries";
+import { FIXED_TRANSFORMATIONS } from "@/lib/transformations-fixed";
 import {
   filterTransformations,
   transformationCategoryLabels,
@@ -18,7 +19,8 @@ const filters: { value: TransformationFilter; label: string }[] = [
 ];
 
 export function TransformationsGallery({ onBook }: { onBook: () => void }) {
-  const { data: transformations } = useSuspenseQuery(transformationsQueryOptions);
+  const { data: uploaded } = useSuspenseQuery(transformationsQueryOptions);
+  const transformations = useMemo(() => [...FIXED_TRANSFORMATIONS, ...uploaded], [uploaded]);
   const [filter, setFilter] = useState<TransformationFilter>("todas");
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const filtered = useMemo(() => filterTransformations(transformations, filter), [transformations, filter]);
