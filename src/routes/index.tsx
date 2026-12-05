@@ -4,7 +4,6 @@ import { useState, useRef, useEffect } from "react";
 import {
   Send,
   Clock,
-  Sparkles,
   Scissors,
   MessageCircle,
   Phone,
@@ -12,9 +11,6 @@ import {
   CalendarDays,
   Crown,
   GraduationCap,
-  Award,
-  Trophy,
-  Star,
   ArrowRight,
   Menu,
   X,
@@ -30,7 +26,6 @@ import { toast } from "sonner";
 import { BookingFlow } from "@/components/BookingFlow";
 import { CinematicHero } from "@/components/CinematicHero";
 import { LeadForm, LEAD_INTERESTS } from "@/components/LeadForm";
-import { RealPhotoSeal, isRealPhoto } from "@/components/RealPhotoSeal";
 import { TransformationsGallery } from "@/components/TransformationsGallery";
 import { WelcomeConcierge } from "@/components/WelcomeConcierge";
 import { transformationsQueryOptions } from "@/lib/transformations.queries";
@@ -121,13 +116,11 @@ function durationRange(service: Service) {
 
 const awards = [
   {
-    icon: Trophy,
     image: "/images/premio-palco.jpg",
     title: "Beauty Stars Minas Gerais",
     description: "Premiada no palco do Beauty Stars MG, reconhecimento estadual em design de sobrancelhas.",
   },
   {
-    icon: Award,
     image: "/images/premio-trofeu.jpg",
     title: "Troféu Estrela",
     description: "Destaque entre os profissionais da beleza de Minas Gerais pela excelência dos resultados.",
@@ -139,7 +132,7 @@ const gallery = [
     image: "/images/procedure-micro-sobrancelha.jpg",
     title: "Micropigmentação Fio a Fio",
     subtitle: "Fios hiper-realistas",
-    description: "Técnica de fios ultra-finos desenhados um a um para preencher falhas e criar sobrancelhas naturais e harmoniosas.",
+    description: "Técnica de fios ultrafinos desenhados um a um para preencher falhas e criar sobrancelhas naturais e harmoniosas.",
   },
   {
     image: "/images/procedure-micro-labial.jpg",
@@ -161,7 +154,7 @@ const specialServices = [
     name: "Micropigmentação Labial",
     duration: "1h30 a 2h (varia por cliente)",
     description:
-      "Revitaliza a cor natural dos lábios, define o contorno e confere aspecto saudável e coradinho.",
+      "Revitaliza a cor natural dos lábios, define o contorno e deixa aspecto saudável e coradinho.",
     icon: Crown,
   },
   {
@@ -196,11 +189,6 @@ function HomePage() {
 
   return (
     <div className="editorial-site relative isolate min-h-screen bg-background">
-      {/* Fundo de constelação suave em todo o site: identidade tecnológica da IA Sabrine Beauty. */}
-      <div className="pointer-events-none fixed inset-0 -z-10 opacity-70" aria-hidden="true">
-        <div className="absolute inset-0 bg-[radial-gradient(60%_40%_at_15%_10%,rgba(197,163,107,0.14),transparent),radial-gradient(50%_40%_at_90%_60%,rgba(255,79,123,0.07),transparent)]" />
-        <ConstellationBg tone="light" density={0.6} />
-      </div>
       <header className="dark sticky top-0 z-40 border-b border-border bg-background/85 text-foreground backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 md:px-8 md:py-5">
           <a href="#" className="font-serif text-lg font-semibold text-foreground md:text-2xl" aria-label="Sabrine Beauty — início">Sabrine Beauty<span className="text-gold">.</span></a>
@@ -235,26 +223,25 @@ function HomePage() {
               Procedimentos &amp; Valores
             </h2>
             <p className="mt-4 text-muted-foreground">
-              Toque no procedimento desejado para escolher o dia e o horário do seu atendimento.
+              Escolha o procedimento para ver os dias e horários livres.
             </p>
           </div>
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => (
               <Card
                 key={service.id}
-                className="group flex flex-col overflow-hidden rounded-2xl border border-gold/25 bg-card/80 shadow-[0_10px_40px_-24px_rgba(139,105,85,0.45)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-[0_24px_60px_-24px_rgba(197,163,107,0.6)]"
+                className="group flex flex-col overflow-hidden rounded-2xl border border-gold/25 bg-card shadow-[0_10px_40px_-24px_rgba(139,105,85,0.45)] transition-all duration-300 hover:-translate-y-0.5 hover:border-brown-light"
               >
                 {procedurePhoto(service.name) && (
                   <div className="relative aspect-[4/3] w-full overflow-hidden bg-muted">
                     <img
                       src={procedurePhoto(service.name)}
                       alt={service.name}
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                       width={800}
                       height={600}
                       loading="lazy"
                     />
-                    {isRealPhoto(procedurePhoto(service.name)) && <RealPhotoSeal />}
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-6">
@@ -303,7 +290,6 @@ function HomePage() {
                 <span className="absolute left-3 top-3 rounded-full bg-background/90 px-3 py-1 text-xs font-semibold text-foreground">
                   Em breve
                 </span>
-                <RealPhotoSeal />
               </div>
               <div className="flex flex-1 flex-col p-6">
                 <h3 className="text-xl font-semibold text-card-foreground">Extensão de Cílios</h3>
@@ -323,7 +309,7 @@ function HomePage() {
             <Card className="flex flex-col justify-between border border-primary/30 bg-secondary p-6">
               <div>
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-primary/15 text-primary">
-                  <Sparkles className="h-5 w-5" />
+                  <MessageCircle className="h-5 w-5" />
                 </div>
                 <h3 className="text-xl font-semibold text-card-foreground">
                   Não sabe qual procedimento escolher?
@@ -371,8 +357,8 @@ function HomePage() {
             <div className="relative order-2 lg:order-1">
               <img
                 src="/images/sabrine.jpg"
-                alt="Sabrine Beauty Specialist"
-                className="relative w-full max-h-[640px] object-cover"
+                alt="Sabrine, especialista em design de sobrancelhas"
+                className="relative max-h-[640px] w-full object-cover object-top"
                 width={800}
                 height={1000}
                 loading="lazy"
@@ -384,9 +370,7 @@ function HomePage() {
                 Sobre a <span className="italic">Sabrine</span>
               </h2>
               <p className="mt-6 text-lg leading-loose text-muted-foreground">
-                Especialista em visagismo facial e design de sobrancelhas, dedica sua carreira a
-                entender a arquitetura do rosto feminino. Com certificações nacionais e
-                internacionais, seu toque é suave e seus resultados são memoráveis.
+                Especialista em visagismo facial e design de sobrancelhas, com certificações nacionais e internacionais. Mais de 6 mil atendimentos e premiada em Minas Gerais. Cada procedimento é desenhado a partir do formato do rosto de cada cliente.
               </p>
               <div className="mt-10 grid grid-cols-2 gap-8 border-t border-border/60 pt-10">
                 <div>
@@ -394,7 +378,7 @@ function HomePage() {
                   <span className="text-[10px] font-bold uppercase tracking-widest text-primary">Especializações</span>
                 </div>
                 <div>
-                  <span className="block font-serif text-4xl text-foreground">6k+</span>
+                  <span className="block font-serif text-4xl text-foreground">+6 mil</span>
                   <span className="text-[10px] font-bold uppercase tracking-widest text-primary">Atendimentos</span>
                 </div>
               </div>
@@ -404,16 +388,16 @@ function HomePage() {
       </section>
 
       {/* Awards */}
-      <section className="relative overflow-hidden bg-secondary/70 py-16 backdrop-blur-sm md:py-24">
+      <section className="relative overflow-hidden bg-secondary py-16 md:py-24">
         <div className="relative z-10 mx-auto max-w-7xl px-6">
           <div className="mb-16 text-center">
-            <span className="text-xs font-semibold text-brown-light">Excelência e reconhecimento</span>
+            <span className="text-xs font-semibold text-brown-light">Reconhecimento</span>
             <h2 className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
-              Certificados e Prêmios
+              Prêmios
             </h2>
           </div>
           <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
-            {awards.map((award, i) => (
+            {awards.map((award) => (
               <Card
                 key={award.title}
                 className="group overflow-hidden border-border bg-card p-0"
@@ -427,12 +411,8 @@ function HomePage() {
                     height={1000}
                     loading="lazy"
                   />
-                  <div className="absolute left-5 top-5 flex h-11 w-11 items-center justify-center rounded-md bg-background text-foreground">
-                    <award.icon className="h-5 w-5" />
-                  </div>
                 </div>
                 <div className="p-8">
-                  <div className="mb-3 font-serif text-3xl italic text-primary">0{i + 1}</div>
                   <h4 className="font-serif text-xl text-foreground">{award.title}</h4>
                   <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
                     {award.description}
@@ -465,7 +445,6 @@ function HomePage() {
                     height={1000}
                     loading="lazy"
                   />
-                  {isRealPhoto(item.image) && <RealPhotoSeal />}
                 </div>
                 <h4 className="font-serif text-xl text-foreground">{item.title}</h4>
                 <p className="mt-2 text-sm text-brown-light">{item.subtitle}</p>
@@ -477,7 +456,7 @@ function HomePage() {
       </section>
 
       {/* Booking */}
-      <section id="agendamento" className="relative scroll-mt-20 border-y border-gold/25 bg-secondary/70 py-16 backdrop-blur-sm md:py-24">
+      <section id="agendamento" className="relative scroll-mt-20 border-y border-gold/25 bg-secondary py-16 md:py-24">
         <div className="relative mx-auto max-w-3xl px-4 md:px-6">
           <div className="mb-8 text-center">
             <span className="text-xs font-semibold text-brown-light">Agendamento online</span>
@@ -498,18 +477,17 @@ function HomePage() {
 
       {/* Em breve: livro + teste */}
       <section id="em-breve" className="relative overflow-hidden bg-[#0d0a08] py-20 md:py-28">
-        <ConstellationBg density={0.8} />
         <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-[0.8fr_1.2fr]">
           <img src="/images/livro/capa.jpg" alt="Capa do livro A mulher que se reconstrói" className="mx-auto w-52 rounded-sm shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-gold/30 md:w-64" loading="lazy" />
           <div className="text-center md:text-left">
-            <span className="text-xs font-semibold uppercase tracking-[0.3em] text-gold">Em breve</span>
+            <span className="text-xs font-semibold text-gold">Em breve</span>
             <h2 className="mt-4 font-serif text-4xl text-[#f3ebdf] md:text-5xl">A mulher que se reconstrói</h2>
             <p className="mt-5 leading-relaxed text-[#cfc0ae]">
               O meu primeiro livro está chegando. Antes dele, descubra no teste gratuito até onde o piloto automático
               e as dores guardadas estão dirigindo a sua vida.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row md:justify-start">
-              <Button asChild size="lg" className="bg-gradient-to-r from-[#ff4f7b] to-[#e3a98f] text-white hover:opacity-90">
+              <Button asChild size="lg" className="bg-[#E8C48C] text-[#171412] hover:bg-[#F4EDE4]">
                 <a href="/teste">Fazer o teste gratuito</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="border-gold/50 bg-transparent text-[#f3ebdf] hover:bg-gold/10">
@@ -526,7 +504,7 @@ function HomePage() {
         <div className="relative mx-auto max-w-4xl px-6">
           <div className="mb-12 text-center">
             <ConstellationAvatar size={72} className="mx-auto mb-4 drop-shadow-[0_0_24px_rgba(255,79,123,0.25)]" />
-            <span className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">Assistente virtual</span>
+            <span className="text-xs font-semibold text-gold">Assistente virtual</span>
             <h2 className="mt-4 font-serif text-4xl font-semibold text-[#f3ebdf] md:text-5xl">
               Tire suas dúvidas com a IA
             </h2>
@@ -543,7 +521,6 @@ function HomePage() {
         <div className="mx-auto max-w-7xl px-6">
           <div className="mb-16 grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <div className="relative mx-auto w-full max-w-sm">
-              <div className="absolute -inset-3 rounded-[2rem] bg-[radial-gradient(circle_at_50%_30%,rgba(197,163,107,0.35),transparent_70%)] blur-xl" aria-hidden="true" />
               <img
                 src="/images/sabrine-mentoria.jpg"
                 alt="Sabrine, mentora da Sabrine Beauty"
@@ -582,7 +559,7 @@ function HomePage() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    Consultar no PV
+                    Falar no WhatsApp
                   </a>
                 </Button>
               </Card>
@@ -596,7 +573,7 @@ function HomePage() {
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 text-center">
           <p className="font-serif text-3xl font-semibold text-foreground">Sabrine Beauty</p>
           <p className="max-w-md text-sm text-muted-foreground">
-            Transformando olhares com elegância, técnica e muito cuidado em cada procedimento.
+            Design de sobrancelhas, micropigmentação e lábios em Minas Gerais.
           </p>
           <div className="mt-2 flex flex-wrap items-center justify-center gap-8 text-sm text-muted-foreground">
             <a

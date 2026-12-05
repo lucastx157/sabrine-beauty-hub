@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Instagram } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ConstellationBg } from "@/components/Constellation";
 
 type Props = {
   onBook: () => void;
@@ -40,10 +39,15 @@ export function CinematicHero({ onBook, instagramUrl, image = "/images/sabrine.j
   const [ready, setReady] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [headerH, setHeaderH] = useState(0);
+  const headerHRef = useRef(0);
 
   // O cabeçalho fixo fica por cima da abertura, sem cortar a imagem.
   useEffect(() => {
-    const measure = () => setHeaderH(document.querySelector("header")?.offsetHeight ?? 0);
+    const measure = () => {
+      const height = document.querySelector("header")?.offsetHeight ?? 0;
+      headerHRef.current = height;
+      setHeaderH(height);
+    };
     measure();
     window.addEventListener("resize", measure);
     return () => window.removeEventListener("resize", measure);
@@ -98,12 +102,14 @@ export function CinematicHero({ onBook, instagramUrl, image = "/images/sabrine.j
       // Área do retrato: tela toda no celular, lado direito no computador.
       const areaX = mobile ? 0 : W * 0.38;
       const areaW = mobile ? W : W * 0.62;
-      const scale = Math.max(areaW / img.naturalWidth, H / img.naturalHeight);
+      const top = headerHRef.current * dpr;
+      const areaH = H - top;
+      const scale = Math.max(areaW / img.naturalWidth, areaH / img.naturalHeight);
       const w = img.naturalWidth * scale;
       const h = img.naturalHeight * scale;
       rect = {
         x: areaX + (areaW - w) / 2,
-        y: mobile ? Math.min(0, (H - h) * 0.25) : (H - h) / 2,
+        y: top,
         w,
         h,
       };
@@ -280,14 +286,16 @@ export function CinematicHero({ onBook, instagramUrl, image = "/images/sabrine.j
         <img
           src={image}
           alt="Sabrine, especialista em design de sobrancelhas"
-          className="absolute inset-0 h-full w-full object-cover object-[50%_25%] transition-opacity duration-700 md:left-[38%] md:w-[62%]"
-          style={{ opacity: ready && !reduced ? 0 : 1 }}
+          className="absolute inset-0 w-full object-cover object-top transition-opacity duration-700 md:left-[38%] md:w-[62%]"
+          style={{
+            top: headerH,
+            height: `calc(100% - ${headerH}px)`,
+            opacity: ready && !reduced ? 0 : 1,
+          }}
           fetchPriority="high"
         />
         <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
-        <ConstellationBg density={0.9} className="opacity-70" />
         <div className="cinematic-scrim pointer-events-none absolute inset-0" />
-        <div className="cinematic-grain pointer-events-none absolute inset-0" />
 
         <div className="relative z-10 mx-auto flex h-full w-full max-w-7xl flex-col justify-end px-6 pb-28 text-[#F4EDE4] md:justify-center md:px-10 md:pb-0">
           <div
@@ -297,7 +305,7 @@ export function CinematicHero({ onBook, instagramUrl, image = "/images/sabrine.j
               filter: `blur(${titleOut * 6}px)`,
             }}
           >
-            <p className="mb-6 text-xs uppercase tracking-[0.3em] text-[#C5A36B]">
+            <p className="mb-6 text-xs text-[#C5A36B]">
               Design de sobrancelhas &amp; estética
             </p>
             <h1 className="font-serif text-6xl leading-[0.95] md:text-8xl lg:text-9xl">
@@ -363,18 +371,12 @@ export function CinematicHero({ onBook, instagramUrl, image = "/images/sabrine.j
         .cinematic-scrim {
           background:
             linear-gradient(90deg, rgba(13,10,8,.96) 0%, rgba(13,10,8,.9) 36%, rgba(13,10,8,.35) 52%, rgba(13,10,8,0) 66%),
-            linear-gradient(0deg, rgba(13,10,8,.85) 0%, rgba(13,10,8,0) 30%),
-            linear-gradient(180deg, rgba(13,10,8,.5) 0%, rgba(13,10,8,0) 18%);
+            linear-gradient(0deg, rgba(13,10,8,.85) 0%, rgba(13,10,8,0) 30%);
         }
         @media (max-width: 767px) {
           .cinematic-scrim {
             background: linear-gradient(0deg, rgba(13,10,8,.95) 0%, rgba(13,10,8,.55) 45%, rgba(13,10,8,.1) 75%);
           }
-        }
-        .cinematic-grain {
-          opacity: .07;
-          mix-blend-mode: overlay;
-          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
         }
         .cinematic-scroll-line { transform-origin: top; animation: cinematic-line 1.8s ease-in-out infinite; }
         @keyframes cinematic-line { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }

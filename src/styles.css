@@ -118,13 +118,13 @@
 
 .editorial-hero { min-height: 620px; height: min(720px, 82svh); }
 .editorial-hero::after { content: ''; position: absolute; inset: 0; background: var(--hero-scrim); pointer-events: none; }
-.editorial-hero > img { object-position: 70% 38%; }
+.editorial-hero > img { object-position: 70% 0%; }
 .editorial-site section { scroll-margin-top: 80px; }
 .editorial-site h2 { line-height: 1.2; }
 .editorial-site footer { border-top: 1px solid var(--border); }
 @media (max-width: 640px) {
   .editorial-hero { min-height: 570px; height: 80svh; max-height: 700px; }
-  .editorial-hero > img { object-position: 65% 30%; }
+  .editorial-hero > img { object-position: 65% 0%; }
   .editorial-hero::after { background: color-mix(in srgb, var(--brown) 55%, transparent); }
 }
 @media (prefers-reduced-motion: reduce) {

@@ -667,10 +667,6 @@ export function BookingFlow({
         <span className="text-gold transition-transform group-hover:translate-x-1">→</span>
       </Link>
 
-      <div className="border-t border-gold pt-6 text-center text-foreground">
-        <p className="font-serif text-lg">Fiquem atentas aos horários!</p>
-        <p className="mt-1 text-sm font-medium">A agenda sempre muda.</p>
-      </div>
     </div>
   );
 }

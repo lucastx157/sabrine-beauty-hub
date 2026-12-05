@@ -38,7 +38,7 @@ export function TransformationsGallery({ onBook }: { onBook: () => void }) {
     >
       <div className="mx-auto max-w-6xl px-4 md:px-6">
         <div className="mb-10 text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">
+          <span className="text-xs font-semibold text-gold">
             Antes &amp; depois reais
           </span>
           <h2
