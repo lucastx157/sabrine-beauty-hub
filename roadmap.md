@@ -1,5 +1,10 @@
 # Redesign Sabrine Beauty
 
+## Ajustes de alinhamento e foto
+- [ ] Padronizar margens e espaçamento das seções, preservando conteúdo e funcionamento.
+- [ ] Corrigir enquadramento do Sobre, alinhar cartões e manter legendas somente na visualização aberta.
+- [ ] Conferir bordas, rosto completo e ausência de rolagem lateral em 1440, 1024, 820 e 390px.
+
 ## Transformações em Micropigmentação
 - [x] Criar tabela e armazenamento privado com leitura pública apenas das transformações visíveis.
 - [x] Criar aba no painel para envio múltiplo comprimido, antes/depois, edição, ordem, visibilidade e exclusão.

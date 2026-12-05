@@ -36,23 +36,23 @@ export function TransformationsGallery({ onBook }: { onBook: () => void }) {
       aria-labelledby="transformacoes-title"
       className="dark border-y border-gold/30 bg-background py-16 text-foreground md:py-24"
     >
-      <div className="mx-auto max-w-6xl px-4 md:px-6">
-        <div className="mb-10 text-center">
+      <div className="mx-auto max-w-7xl px-6 md:px-8">
+        <div className="mb-12 text-left">
           <span className="text-xs font-semibold text-gold">
             Antes &amp; depois reais
           </span>
           <h2
             id="transformacoes-title"
-            className="mx-auto mt-4 max-w-4xl font-serif text-4xl font-semibold text-foreground md:text-5xl"
+            className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl"
           >
             Transformações que devolvem a autoestima
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl leading-relaxed text-muted-foreground">
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted-foreground">
             Micropigmentação de sobrancelhas e lábios com naturalidade, técnica e cuidado em cada
             detalhe. Resultados reais de clientes da Sabrine.
           </p>
           <div
-            className="mt-6 flex flex-wrap items-center justify-center gap-2"
+            className="mt-6 flex flex-wrap items-center gap-2"
             aria-label="Diferenciais da Sabrine"
           >
             {["+6 mil atendimentos", "10 anos de experiência", "Resultado natural"].map((label) => (
@@ -119,17 +119,17 @@ export function TransformationsGallery({ onBook }: { onBook: () => void }) {
                 key={item.id}
                 type="button"
                 onClick={() => setSelectedId(item.id)}
-                className="group relative aspect-square overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="group relative block aspect-square min-w-0 overflow-hidden bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 aria-label={`Abrir ${transformationCategoryLabels[item.category]}${item.caption ? `: ${item.caption}` : ""}`}
               >
                 <img
                   src={item.imageUrl}
-                  alt={item.caption ?? transformationCategoryLabels[item.category]}
+                  alt=""
                   width={600}
                   height={600}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 motion-safe:group-hover:scale-105"
                 />
                 {item.id === transformations[0]?.id && (
                   <span className="absolute left-1.5 top-1.5 rounded-sm border border-gold/40 bg-background/90 px-1.5 py-0.5 text-[9px] font-semibold text-gold sm:left-2 sm:top-2 sm:px-2 sm:text-[10px]">

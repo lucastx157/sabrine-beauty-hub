@@ -190,8 +190,8 @@ function HomePage() {
   return (
     <div className="editorial-site relative isolate min-h-screen bg-background">
       <header className="dark sticky top-0 z-40 border-b border-border bg-background/85 text-foreground backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-5 py-4 md:px-8 md:py-5">
-          <a href="#" className="font-serif text-lg font-semibold text-foreground md:text-2xl" aria-label="Sabrine Beauty — início">Sabrine Beauty<span className="text-gold">.</span></a>
+        <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-6 py-4 md:px-8 md:py-5 lg:flex lg:justify-between">
+          <a href="#" className="min-w-0 font-serif text-lg font-semibold text-foreground md:text-2xl" aria-label="Sabrine Beauty — início">Sabrine Beauty<span className="text-gold">.</span></a>
           <nav aria-label="Navegação principal" className="hidden items-center gap-7 text-sm text-muted-foreground lg:flex">
             <a href="#servicos" className="hover:text-foreground">Procedimentos</a>
             <a href="#transformacoes" className="hover:text-foreground">Transformações</a>
@@ -200,12 +200,12 @@ function HomePage() {
             <a href="#mentoria" className="hover:text-foreground">Mentoria</a>
             <Link to="/cartao" className="text-gold-dark hover:text-foreground">Cartão Brow Beauty</Link>
           </nav>
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-2">
             <Button onClick={() => { setMenuOpen(false); goToBooking(); }} className="h-10 px-4 text-xs md:text-sm">Agendar horário <ArrowRight /></Button>
             <Button variant="ghost" size="icon" className="lg:hidden" aria-label={menuOpen ? "Fechar menu" : "Abrir menu"} aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button>
           </div>
         </div>
-        {menuOpen && <nav id="mobile-menu" aria-label="Navegação no celular" className="grid gap-1 border-t border-border px-5 py-3 lg:hidden">
+        {menuOpen && <nav id="mobile-menu" aria-label="Navegação no celular" className="mx-auto grid max-w-7xl gap-1 border-t border-border px-6 py-3 md:px-8 lg:hidden">
           {[["#servicos", "Procedimentos"], ["#transformacoes", "Transformações"], ["#contato", "Fale com a Sabrine"], ["#sobre", "A Sabrine"], ["#resultados", "Resultados"], ["#mentoria", "Mentoria"], ["#assistente", "Assistente"]].map(([href, label]) => <Button key={href} asChild variant="ghost" className="justify-start" onClick={() => setMenuOpen(false)}><a href={href}>{label}</a></Button>)}
           <Button asChild variant="ghost" className="justify-start text-gold-dark" onClick={() => setMenuOpen(false)}><Link to="/cartao">Cartão Brow Beauty</Link></Button>
           <Button asChild variant="ghost" className="justify-start"><a href={`https://wa.me/${WHATSAPP_NUMBER}`} target="_blank" rel="noreferrer">Contato <Phone /></a></Button>
@@ -216,8 +216,8 @@ function HomePage() {
 
       {/* Services */}
       <section id="servicos" className="relative py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-16 text-center">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <div className="mb-12 text-left">
             <span className="text-xs font-semibold text-brown-light">Nossos serviços</span>
             <h2 className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
               Procedimentos &amp; Valores
@@ -245,14 +245,14 @@ function HomePage() {
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-6">
-                  <div className="flex items-center gap-4">
+                  <div className="flex min-w-0 items-start gap-4">
                     {!procedurePhoto(service.name) && (
                       <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                         <Scissors className="h-5 w-5" />
                       </div>
                     )}
-                    <div>
-                      <h3 className="text-xl font-semibold text-card-foreground">{service.name}</h3>
+                    <div className="min-w-0 flex-1">
+                      <h3 className="text-xl font-semibold text-card-foreground sm:min-h-[2lh]">{service.name}</h3>
                       <p className="mt-1 text-lg font-semibold text-primary">{priceRange(service)}</p>
                     </div>
                   </div>
@@ -292,7 +292,7 @@ function HomePage() {
                 </span>
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <h3 className="text-xl font-semibold text-card-foreground">Extensão de Cílios</h3>
+                <h3 className="text-xl font-semibold text-card-foreground sm:min-h-[2lh]">Extensão de Cílios</h3>
                 <p className="mt-1 text-sm font-semibold text-muted-foreground">Agenda fechada no momento</p>
                 <p className="mt-4 flex-1 text-sm text-muted-foreground">
                   A Sabrine não está atendendo cílios agora, mas vai liberar a agenda em breve. Deixe seu contato e
@@ -331,7 +331,7 @@ function HomePage() {
 
       {/* Contato para retorno */}
       <section id="contato" className="relative scroll-mt-24 py-16 md:py-24">
-        <div className="mx-auto grid max-w-6xl items-start gap-10 px-6 lg:grid-cols-[1fr_1.2fr]">
+        <div className="mx-auto grid max-w-7xl items-start gap-10 px-6 md:px-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)]">
           <div>
             <span className="text-xs font-semibold text-brown-light">Sem compromisso</span>
             <h2 className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
@@ -352,15 +352,15 @@ function HomePage() {
 
       {/* About Sabrine */}
       <section id="sobre" className="relative py-16 md:py-24">
-        <div className="mx-auto max-w-6xl px-6">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="grid items-center gap-16 lg:grid-cols-2">
-            <div className="relative order-2 lg:order-1">
+            <div className="relative order-2 mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-2xl lg:order-1 lg:max-w-none">
               <img
                 src="/images/sabrine.jpg"
                 alt="Sabrine, especialista em design de sobrancelhas"
-                className="relative max-h-[640px] w-full object-cover object-top"
-                width={800}
-                height={1000}
+                className="h-full w-full object-cover object-[50%_20%]"
+                width={768}
+                height={1376}
                 loading="lazy"
               />
             </div>
@@ -389,14 +389,14 @@ function HomePage() {
 
       {/* Awards */}
       <section className="relative overflow-hidden bg-secondary py-16 md:py-24">
-        <div className="relative z-10 mx-auto max-w-7xl px-6">
-          <div className="mb-16 text-center">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 md:px-8">
+          <div className="mb-12 text-left">
             <span className="text-xs font-semibold text-brown-light">Reconhecimento</span>
             <h2 className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
               Prêmios
             </h2>
           </div>
-          <div className="mx-auto grid max-w-4xl gap-8 md:grid-cols-2">
+          <div className="grid gap-8 md:grid-cols-2">
             {awards.map((award) => (
               <Card
                 key={award.title}
@@ -426,14 +426,14 @@ function HomePage() {
 
       {/* Results Gallery */}
       <section id="resultados" className="relative py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="mb-16 text-center">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
+          <div className="mb-12 text-left">
             <span className="text-xs font-semibold text-brown-light">Resultados reais</span>
             <h2 className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
               Galeria de <span className="italic">Resultados</span>
             </h2>
           </div>
-          <div className="mx-auto grid max-w-4xl gap-10 md:grid-cols-2">
+          <div className="grid gap-10 md:grid-cols-2">
             {gallery.map((item) => (
               <div key={item.title} className="group">
                 <div className="relative mb-6 aspect-[4/5] overflow-hidden">
@@ -457,8 +457,8 @@ function HomePage() {
 
       {/* Booking */}
       <section id="agendamento" className="relative scroll-mt-20 border-y border-gold/25 bg-secondary py-16 md:py-24">
-        <div className="relative mx-auto max-w-3xl px-4 md:px-6">
-          <div className="mb-8 text-center">
+        <div className="relative mx-auto max-w-7xl px-6 md:px-8">
+          <div className="mb-12 text-left">
             <span className="text-xs font-semibold text-brown-light">Agendamento online</span>
             <h2 className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
               Agende seu <span className="italic">horário</span>
@@ -467,19 +467,21 @@ function HomePage() {
               Escolha o procedimento, o dia e o horário livre, pague no Pix e envie o comprovante.
             </p>
           </div>
+          <div className="mx-auto max-w-3xl">
           <BookingFlow
             services={services}
             selectedServiceId={selectedServiceId}
             onSelectService={setSelectedServiceId}
           />
+          </div>
         </div>
       </section>
 
       {/* Em breve: livro + teste */}
-      <section id="em-breve" className="relative overflow-hidden bg-[#0d0a08] py-20 md:py-28">
-        <div className="relative mx-auto grid max-w-5xl items-center gap-10 px-6 md:grid-cols-[0.8fr_1.2fr]">
+      <section id="em-breve" className="relative overflow-hidden bg-[#0d0a08] py-16 md:py-24">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 md:px-8 md:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
           <img src="/images/livro/capa.jpg" alt="Capa do livro A mulher que se reconstrói" className="mx-auto w-52 rounded-sm shadow-[0_30px_60px_-15px_rgba(0,0,0,0.8)] ring-1 ring-gold/30 md:w-64" loading="lazy" />
-          <div className="text-center md:text-left">
+          <div className="min-w-0 text-left">
             <span className="text-xs font-semibold text-gold">Em breve</span>
             <h2 className="mt-4 font-serif text-4xl text-[#f3ebdf] md:text-5xl">A mulher que se reconstrói</h2>
             <p className="mt-5 leading-relaxed text-[#cfc0ae]">
@@ -501,9 +503,9 @@ function HomePage() {
       {/* AI Assistant */}
       <section id="assistente" className="relative overflow-hidden bg-[#0d0a08] py-16 md:py-24">
         <ConstellationBg />
-        <div className="relative mx-auto max-w-4xl px-6">
-          <div className="mb-12 text-center">
-            <ConstellationAvatar size={72} className="mx-auto mb-4 drop-shadow-[0_0_24px_rgba(255,79,123,0.25)]" />
+        <div className="relative mx-auto max-w-7xl px-6 md:px-8">
+          <div className="mb-12 text-left">
+            <ConstellationAvatar size={72} className="mb-4 drop-shadow-[0_0_24px_rgba(255,79,123,0.25)]" />
             <span className="text-xs font-semibold text-gold">Assistente virtual</span>
             <h2 className="mt-4 font-serif text-4xl font-semibold text-[#f3ebdf] md:text-5xl">
               Tire suas dúvidas com a IA
@@ -512,13 +514,15 @@ function HomePage() {
               Converse com nossa assistente para tirar dúvidas e descobrir o procedimento ideal.
             </p>
           </div>
-          <BookingAssistant />
+          <div className="mx-auto max-w-4xl">
+            <BookingAssistant />
+          </div>
         </div>
       </section>
 
       {/* Special services & mentorias */}
       <section id="mentoria" className="relative py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-6">
+        <div className="mx-auto max-w-7xl px-6 md:px-8">
           <div className="mb-16 grid items-center gap-10 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <div className="relative mx-auto w-full max-w-sm">
               <img
@@ -530,7 +534,7 @@ function HomePage() {
                 className="relative aspect-[4/5] w-full rounded-[1.75rem] border border-gold/40 object-cover object-top shadow-[0_30px_70px_-30px_rgba(23,20,18,0.55)]"
               />
             </div>
-            <div className="text-center md:text-left">
+            <div className="min-w-0 text-left">
               <span className="text-xs font-semibold text-brown-light">Atendimento exclusivo</span>
               <h2 className="mt-4 font-serif text-4xl font-semibold text-foreground md:text-5xl">
                 Serviços Especiais &amp; Mentorias
@@ -546,8 +550,8 @@ function HomePage() {
                 <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-md bg-primary/10 text-primary">
                   <item.icon className="h-5 w-5" />
                 </div>
-                <h3 className="text-lg font-semibold text-card-foreground">{item.name}</h3>
-                <p className="mt-1 flex items-center gap-2 text-xs text-muted-foreground">
+                <h3 className="text-lg font-semibold text-card-foreground md:min-h-[2lh]">{item.name}</h3>
+                <p className="mt-1 flex items-start gap-2 text-xs text-muted-foreground md:min-h-[2lh]">
                   <Clock className="h-3.5 w-3.5" /> {item.duration}
                 </p>
                 <p className="mt-3 flex-1 text-sm text-muted-foreground">{item.description}</p>
@@ -569,8 +573,8 @@ function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer className="relative bg-background py-20">
-        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 text-center">
+      <footer className="relative bg-background py-16 md:py-24">
+        <div className="mx-auto flex max-w-7xl flex-col items-center gap-6 px-6 md:px-8 text-center">
           <p className="font-serif text-3xl font-semibold text-foreground">Sabrine Beauty</p>
           <p className="max-w-md text-sm text-muted-foreground">
             Design de sobrancelhas, micropigmentação e lábios em Minas Gerais.
