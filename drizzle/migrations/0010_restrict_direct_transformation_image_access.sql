@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "Public can read visible transformation images" ON storage.objects;

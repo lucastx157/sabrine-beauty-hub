@@ -5,7 +5,7 @@ import type { Database } from "@/integrations/supabase/types";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import {
   parseTransformationCategory,
-  publicTransformationRows,
+  publicTransformationImageRows,
   type Transformation,
 } from "./transformations";
 
@@ -81,7 +81,12 @@ export const listPublicTransformations = createServerFn({ method: "GET" }).handl
     .order("created_at", { ascending: true })
     .limit(100);
   if (error) throw new Error("Não foi possível carregar as transformações.");
-  return Promise.all(publicTransformationRows(data ?? []).map((row) => withSignedUrls(supabase, row)));
+  const publicRows = publicTransformationImageRows(data ?? []);
+  if (publicRows.length === 0) return [];
+  // The anon query above authorizes visibility; never accept caller-supplied paths.
+  // Privileged access is limited to signing the registered public image files.
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  return Promise.all(publicRows.map((row) => withSignedUrls(supabaseAdmin, row)));
 });
 
 export const listAdminTransformations = createServerFn({ method: "GET" })

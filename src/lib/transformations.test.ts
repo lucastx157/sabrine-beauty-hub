@@ -1,7 +1,32 @@
 import { describe, expect, it } from "vitest";
-import { filterTransformations, publicTransformationRows, type Transformation } from "./transformations";
+import { filterTransformations, publicTransformationImageRows, publicTransformationRows, type Transformation } from "./transformations";
 
 describe("public transformation gallery", () => {
+  const id = "bc9a8a62-a6aa-4bc9-8f08-6b6bfaeeb875";
+  const imageRow = {
+    id, visible: true, sort_order: 0, created_at: "2026-12-03T00:00:00Z",
+    image_path: `${id}/principal.webp`, after_image_path: `${id}/depois.webp`,
+  };
+
+  it("authorizes only registered before and after images for public signing", () => {
+    expect(publicTransformationImageRows([imageRow])).toEqual([imageRow]);
+    const singleImage = { ...imageRow, after_image_path: null };
+    expect(publicTransformationImageRows([singleImage])).toEqual([singleImage]);
+  });
+
+  it("never authorizes hidden images for public signing", () => {
+    expect(publicTransformationImageRows([{ ...imageRow, visible: false }])).toEqual([]);
+  });
+
+  it("rejects paths pointing to another transformation or unregistered files", () => {
+    expect(publicTransformationImageRows([
+      { ...imageRow, image_path: "another-id/principal.webp" },
+      { ...imageRow, after_image_path: "another-id/depois.webp" },
+      { ...imageRow, image_path: `${id}/private.webp` },
+      { ...imageRow, id: "../private" },
+    ])).toEqual([]);
+  });
+
   it("never returns hidden transformations to the public gallery", () => {
     const rows = [
       { id: "visible", visible: true, sort_order: 0, created_at: "2026-12-03T00:00:00Z" },

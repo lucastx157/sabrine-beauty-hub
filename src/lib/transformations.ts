@@ -35,6 +35,24 @@ export function publicTransformationRows<
     .sort((a, b) => a.sort_order - b.sort_order || a.created_at.localeCompare(b.created_at));
 }
 
+/** Only registered public images may receive a privileged storage signature. */
+export function publicTransformationImageRows<
+  T extends {
+    id: string;
+    visible: boolean;
+    sort_order: number;
+    created_at: string;
+    image_path: string;
+    after_image_path: string | null;
+  },
+>(rows: T[]): T[] {
+  return publicTransformationRows(rows).filter((row) =>
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(row.id)
+    && row.image_path === `${row.id}/principal.webp`
+    && (row.after_image_path === null || row.after_image_path === `${row.id}/depois.webp`),
+  );
+}
+
 export function filterTransformations(
   transformations: Transformation[],
   filter: TransformationFilter,

@@ -71,6 +71,13 @@
       "when": 1796480924623,
       "tag": "0009_update_micropigmentation_price_notes",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796481465464,
+      "tag": "0010_restrict_direct_transformation_image_access",
+      "breakpoints": true
     }
   ]
 }
